@@ -2,6 +2,17 @@
 
 Projeto de Extensão · Laboratório de Software I · 4º período de ADS · Prof. Rodrigo Tomazi · 2026
 
+<p align="center">
+  <a href="https://youtu.be/f7laxVHae20">
+    <img src="etapa-3/video/thumbnail.png" alt="Vídeo de apresentação: JV Conveniência, da caderneta ao QR Code" width="820">
+  </a>
+</p>
+
+<p align="center">
+  <b>▶ <a href="https://youtu.be/f7laxVHae20">Assista ao vídeo de apresentação no YouTube</a></b> (cerca de 2 min)<br>
+  <sub>Também no repositório: <a href="etapa-3/video/apresentacao-jv-final.mp4">vídeo final (MP4)</a> · <a href="etapa-3/video/demo-sistema.mp4">demonstração do sistema (MP4)</a></sub>
+</p>
+
 ## Equipe
 
 | Integrante | RA |
@@ -44,6 +55,7 @@ jv-conveniencia-eap/
     ├── empreendedorismo-social.pdf
     ├── docs/                       plano de gestão, requisitos, testes, boas práticas, ferramenta, melhorias, arquitetura
     ├── diagramas/                  casos de uso, fluxo QR, DER, arquitetura e EAP
+    ├── video/                      vídeo de apresentação final, demonstração do sistema e capa
     └── codigo/                     API (Kotlin + Spring Boot) e app web (Flutter)
 ```
 
