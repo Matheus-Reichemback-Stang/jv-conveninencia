@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: comandas
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/comandas}
+    username: ${DB_USUARIO:comandas}
+    password: ${DB_SENHA:comandas}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # Em produção, defina APP_JWT_SEGREDO com pelo menos 32 caracteres aleatórios.
+    segredo: ${APP_JWT_SEGREDO:segredo-de-desenvolvimento-troque-em-producao-123}
+  cors:
+    origens: ${APP_CORS_ORIGENS:http://localhost:*,http://127.0.0.1:*}
+  admin:
+    nome: ${APP_ADMIN_NOME:Sócia}
+    login: ${APP_ADMIN_LOGIN:socia}
+    senha: ${APP_ADMIN_SENHA:trocar-esta-senha}

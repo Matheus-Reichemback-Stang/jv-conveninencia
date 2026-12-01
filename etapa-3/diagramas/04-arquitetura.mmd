@@ -1,0 +1,17 @@
+%% Arquitetura do sistema (EAP 2.2.4)
+flowchart LR
+    subgraph JV["JV Conveniência"]
+        Cel["📱 Celular do cliente<br/>navegador (sem app)"]
+        Tab["📟 Celular/tablet da área de preparo<br/>Painel de comandas"]
+        Cartao["🎫 Cartão físico<br/>nº + QR Code"]
+    end
+    subgraph Nuvem["Hospedagem (plano gratuito ou de baixo custo)"]
+        Front["Flutter Web<br/>Cardápio do cliente + Painel"]
+        API["API REST<br/>Kotlin + Spring Boot (Maven)<br/>Spring Web · Spring Data JPA · login"]
+        DB[("PostgreSQL<br/>usuario · categoria · produto<br/>comanda · conta · pedido · item_pedido")]
+    end
+    Cartao -. lido por .-> Cel
+    Cel -- HTTPS --> Front
+    Tab -- HTTPS + login --> Front
+    Front -- JSON/HTTPS --> API
+    API -- JDBC --> DB

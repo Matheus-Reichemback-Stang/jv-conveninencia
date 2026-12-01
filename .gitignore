@@ -1,0 +1,21 @@
+# Java / Maven
+codigo/backend/target/
+*.class
+*.jar
+!**/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Flutter / Dart
+codigo/frontend/.dart_tool/
+codigo/frontend/build/
+codigo/frontend/.flutter-plugins
+codigo/frontend/.flutter-plugins-dependencies
+codigo/frontend/.packages
+
+# Segredos
+.env

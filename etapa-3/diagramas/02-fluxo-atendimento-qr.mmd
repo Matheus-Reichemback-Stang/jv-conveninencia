@@ -1,0 +1,23 @@
+%% Fluxo do atendimento com QR Code (EAP 2.2.2)
+sequenceDiagram
+    autonumber
+    actor C as Cliente
+    participant W as Cardápio Web (Flutter)
+    participant A as API (Kotlin + Spring)
+    participant P as Painel da atendente
+    actor S as Sócia / Atendente
+    S->>C: Entrega o cartão (nº + QR Code)
+    C->>W: Lê o QR Code com o celular
+    W->>A: GET cardápio (código do cartão)
+    A-->>W: Produtos por categoria + nº da comanda
+    C->>W: Escolhe itens e confirma
+    W->>A: POST pedido
+    A-->>P: Comanda aparece/atualiza em "Comandas Abertas"
+    S->>P: Prepara e marca item como entregue ✔
+    opt Pedido no balcão
+        S->>P: Lançamento manual na comanda
+    end
+    C->>S: Devolve o cartão para pagar
+    S->>P: Abre a comanda e vê o total automático
+    P->>A: POST fechamento
+    A-->>P: Conta encerrada, cartão livre

@@ -1,0 +1,12 @@
+{
+  "name": "JV Conveniência",
+  "short_name": "JV Comandas",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#3C6E00",
+  "description": "Cardápio pelo QR Code e painel de comandas da JV Conveniência",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}

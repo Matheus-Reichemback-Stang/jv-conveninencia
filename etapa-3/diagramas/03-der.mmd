@@ -1,0 +1,56 @@
+%% Modelo entidade-relacionamento (EAP 2.2.3) - inclui a entidade CONTA proposta na Etapa 3
+erDiagram
+    CATEGORIA ||--o{ PRODUTO : agrupa
+    COMANDA ||--o{ CONTA : "é usada em"
+    CONTA ||--o{ PEDIDO : recebe
+    PEDIDO ||--|{ ITEM_PEDIDO : contem
+    PRODUTO ||--o{ ITEM_PEDIDO : "é pedido em"
+    USUARIO ||--o{ PEDIDO : "lança (manual)"
+    USUARIO ||--o{ CONTA : fecha
+    USUARIO {
+        bigint id PK
+        varchar nome
+        varchar login UK
+        varchar senha_hash
+        boolean ativo
+    }
+    CATEGORIA {
+        bigint id PK
+        varchar nome UK
+        smallint ordem
+    }
+    PRODUTO {
+        bigint id PK
+        bigint categoria_id FK
+        varchar nome
+        numeric preco
+        boolean ativo
+    }
+    COMANDA {
+        bigint id PK
+        smallint numero UK
+        uuid codigo_qr UK
+        boolean ativa
+    }
+    CONTA {
+        bigint id PK
+        bigint comanda_id FK
+        timestamptz aberta_em
+        timestamptz fechada_em
+        numeric total_fechamento
+    }
+    PEDIDO {
+        bigint id PK
+        bigint conta_id FK
+        varchar origem
+        bigint usuario_id FK
+        timestamptz criado_em
+    }
+    ITEM_PEDIDO {
+        bigint id PK
+        bigint pedido_id FK
+        bigint produto_id FK
+        smallint quantidade
+        numeric preco_unitario
+        boolean entregue
+    }

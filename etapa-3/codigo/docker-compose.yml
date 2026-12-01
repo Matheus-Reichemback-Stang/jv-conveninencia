@@ -1,0 +1,35 @@
+# Sobe o banco PostgreSQL e a API.
+# Uso: docker compose up --build   (API em http://localhost:8080)
+services:
+  banco:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: comandas
+      POSTGRES_USER: comandas
+      POSTGRES_PASSWORD: comandas
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comandas"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://banco:5432/comandas
+      DB_USUARIO: comandas
+      DB_SENHA: comandas
+      APP_JWT_SEGREDO: ${APP_JWT_SEGREDO:-troque-por-um-segredo-com-32-caracteres-ou-mais}
+      APP_ADMIN_SENHA: ${APP_ADMIN_SENHA:-trocar-esta-senha}
+      APP_CORS_ORIGENS: ${APP_CORS_ORIGENS:-http://localhost:*,http://127.0.0.1:*}
+    ports:
+      - "8080:8080"
+
+volumes:
+  dados:

@@ -1,0 +1,24 @@
+%% Diagrama de casos de uso (EAP 2.2.1)
+flowchart LR
+    Cliente(["👤 Cliente"])
+    Atendente(["👤 Sócia / Atendente"])
+    subgraph Sistema["Sistema de Comandas com QR Code"]
+        UC1("UC01 Consultar cardápio pelo QR Code")
+        UC2("UC02 Fazer pedido sem cadastro")
+        UC3("UC03 Ver meus pedidos da comanda")
+        UC4("UC04 Entrar no painel com login")
+        UC5("UC05 Ver comandas abertas")
+        UC6("UC06 Marcar item como entregue")
+        UC7("UC07 Lançar item manualmente")
+        UC8("UC08 Fechar comanda com total automático")
+        UC9("UC09 Cadastrar produtos e preços")
+    end
+    Cliente --- UC1
+    Cliente --- UC2
+    Cliente --- UC3
+    UC4 --- Atendente
+    UC5 --- Atendente
+    UC6 --- Atendente
+    UC7 --- Atendente
+    UC8 --- Atendente
+    UC9 --- Atendente
