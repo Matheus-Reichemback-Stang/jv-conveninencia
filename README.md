@@ -14,7 +14,7 @@ Projeto de Extensão · Laboratório de Software I · 4º período de ADS · Pro
 
 ## O projeto
 
-A JV Conveniência é operada por apenas duas pessoas e controla pedidos e contas em uma caderneta de papel. O projeto planeja a implantação de um **sistema web de comandas com QR Code**: o cliente pede pelo celular a partir do cartão da mesa, a atendente acompanha as comandas abertas, marca as entregas e fecha a conta com o total calculado automaticamente.
+A JV Conveniência é um negócio de bairro de uma sócia, com apenas duas pessoas no atendimento, e controla pedidos e contas em uma caderneta de papel. O projeto planeja a implantação de um **sistema web de comandas com QR Code**: o cliente pede pelo celular a partir do cartão da mesa, a atendente acompanha as comandas abertas, marca as entregas e fecha a conta com o total calculado automaticamente.
 
 | Etapa | Entrega | Situação |
 |---|---|---|
@@ -59,6 +59,7 @@ jv-conveniencia-eap/
 ## Links
 
 - EAP no ClickUp: https://app.clickup.com/90171483605/v/s/1600210000000521 (acesso pelo workspace da disciplina)
+- Vídeo de apresentação (YouTube): https://youtu.be/f7laxVHae20
 
 ## Como editar os diagramas
 
